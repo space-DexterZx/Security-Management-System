@@ -1,0 +1,29 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# PHP
+php-app/uploads/*
+!php-app/uploads/.gitkeep
+vendor/
+*.log
+
+# Java
+java-services/target/
+java-services/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# DB / secrets (examples)
+*.sql.bak
+config/local.php
+.env
+.env.local
+
+# Misc
+*.zip
+*.tar.gz
+node_modules/

@@ -1,0 +1,197 @@
+# NextGen Shield - Security Operations Monitoring System
+
+**Tech Stack**: PHP (web UI & forms) + Java Spring Boot (services, reports, jobs) + MySQL + HTML/CSS/JS
+
+This system digitizes the key paper registers used by NextGen Shield security personnel across multiple client sites.
+
+## Current Scope (MVP - Phase 1)
+Based on requirements:
+- Primary goal: Digitize Daily Occurrence Register + Mail/Parcel registers into searchable digital logs.
+- Multi-client / multi-site support with data separation.
+- Photo/PDF attachment support for logs.
+- Users: Field officers (site desktops/laptops), supervisors, HQ management, limited client viewers. Responsive for tablets/phones.
+- PHP handles full web UI, forms, most business logic.
+- Java (Spring Boot) handles: PDF/report generation, scheduled jobs (e.g. daily summaries), and backend services.
+
+**Not in initial MVP** (can be added later):
+- Full Visitor register (easy extension)
+- Formal Incident workflow + investigation
+- Duty Handover / equipment
+- Site inspection checklists
+- Native mobile app (responsive web first)
+
+## High-Level Architecture
+
+```
+Users (Browser - desktop/mobile)
+         |
+         v
+   PHP Web Application (Apache/Nginx or php -S)
+   - HTML/JS forms (Bootstrap)
+   - Authentication + RBAC (Officer / Supervisor / Admin / Client)
+   - CRUD for logs
+   - Search & filters (by site, date, officer, keyword)
+   - Photo uploads
+   - Calls Java services for heavy operations
+         |
+         +-------------------+
+         |                   |
+         v                   v
+   MySQL Database     Java Spring Boot Services (port 8080)
+   - Central store     - REST APIs (e.g. /api/reports/generate)
+   - Row-level site    - PDF generation (daily occurrence summary)
+     scoping           - Scheduled jobs (Spring @Scheduled)
+                       - Future: email/SMS triggers, analytics
+```
+
+### Component Integration Strategy
+- **Shared DB**: Both apps read/write MySQL (simple and reliable starting point).
+- **API Integration**: PHP uses cURL / Guzzle-lite to call Java REST endpoints when:
+  - Generating PDF reports
+  - Triggering daily summary jobs
+  - Future complex processing
+- **File attachments**: Stored in `php-app/uploads/` (or shared volume). Java can read them for PDF embedding.
+- **Loose coupling**: Most operations work in PHP alone. Java adds value for polished outputs + automation.
+
+## Project Structure
+
+```
+NextGenShield-Security-Ops/
+├── README.md
+├── docs/
+│   └── architecture.md
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+├── php-app/
+│   ├── public/              # Web root (index.php, login, assets)
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── views/           # HTML templates / partials
+│   │   └── includes/
+│   ├── uploads/             # User attachments (gitignored)
+│   └── config/
+├── java-services/           # Spring Boot project
+│   ├── pom.xml
+│   └── src/main/...
+├── shared/
+└── .gitignore
+```
+
+## Getting Started (Development)
+
+### Prerequisites
+- PHP 8.1+
+- MySQL 8+
+- Java 17+ (you have JDK 25)
+- Maven (for Java)
+- Web server (or use `php -S localhost:8000 -t php-app/public`)
+
+### 1. Database
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/seed.sql   # sample clients, sites, users
+```
+
+### 2. PHP App
+```bash
+cd php-app/public
+php -S localhost:8000
+# Visit http://localhost:8000
+# Default login (from seed): officer1 / officer123, chairman / chairman, deputy / deputy, hr_manager / hr_manager, admin / admin123
+```
+
+### 3. Java Services
+```bash
+cd java-services
+./mvnw spring-boot:run     # or mvn spring-boot:run
+# Runs on http://localhost:8080
+```
+
+PHP can be configured to point to `http://localhost:8080` for service calls.
+
+## Roles & Access
+- **Officer**: Enter data for their assigned site(s), view own logs
+- **Supervisor / OIC**: View + approve across assigned sites, search history
+- **Chairman / Deputy Manager / HR Manager**: Dedicated dashboards with **full visibility** across ALL sites, incidents, complaints, and logs
+- **Management (General)**: Same full access as above (for future roles)
+- **Admin**: Full system access + user management
+
+### Adding New Management Users
+Go to **Manage Users** (only visible to management roles) from the nav. You can add:
+- Chairman, Deputy Manager, HR Manager, or a generic "Management" role.
+- New users instantly get company-wide visibility of incidents, complaints, daily logs, etc.
+
+### Key Management Features
+- Different dashboards per management level
+- All incidents (flagged daily logs) visible globally
+- Dedicated Complaints module visible to management
+- "View All Sites" mode (no site filtering)
+
+## Current Status (as of latest build)
+
+✅ Project structure created under Desktop/My project
+✅ MySQL schema + seed data (2 registers + attachments + multi-site)
+✅ PHP web application:
+   - Login (with dev fallbacks)
+   - Site switching
+   - Dashboard with recent logs
+   - Daily Occurrence logging + incident flag + photo/PDF upload
+   - Mail/Parcel register with auto monthly serials
+✅ Java Spring Boot skeleton:
+   - Health check + Report stubs + Scheduled jobs
+   - Ready for real PDF generation + service integration
+
+## How to Run (Development)
+
+### 1. Database (one time)
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/seed.sql
+```
+
+### 2. Start PHP App
+```bash
+cd "Desktop/My project/NextGenShield-Security-Ops/php-app/public"
+php -S localhost:8000
+# Open http://localhost:8000
+```
+
+### 3. Start Java Services (in another terminal)
+```bash
+cd "Desktop/My project/NextGenShield-Security-Ops/java-services"
+# First time: mvn clean install   (or ./mvnw if wrapper exists)
+mvn spring-boot:run
+# Java API available at http://localhost:8080/api/health
+```
+
+### PHP ↔ Java Integration
+- Currently PHP does all data entry.
+- Java endpoints are prepared at `/api/reports/*`
+- To call from PHP (example in future controller):
+  ```php
+  $ch = curl_init('http://localhost:8080/api/reports/daily-occurrence');
+  curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['logId' => $id]));
+  ...
+  ```
+
+Update DB credentials in:
+- php-app/config/db.php
+- java-services/src/main/resources/application.properties
+
+## Extending the System
+- Add more registers (Visitors is almost identical to mail_parcel)
+- Implement real PDF in Java ReportService using OpenPDF
+- Add role-based UI restrictions
+- Add SMS (use phone numbers already captured) via Java or PHP
+- Full incident workflow
+
+See docs/architecture.md for more.
+
+## Notes from Original Processes
+- Daily Occurrence: Date/time, weather, observations, incident flag, sign-off/handover notes
+- Mail/Parcel: Serial (monthly reset), in/out, sender/recipient, description, tracking, security check result, signatures
+- All entries are site-specific and need good audit (who entered, when)
+
+For any questions or to change scope, reply in this chat.
