@@ -1,24 +1,28 @@
 # NextGen Shield - Security Operations Monitoring System
 
-**Tech Stack**: PHP (web UI & forms) + Java Spring Boot (services, reports, jobs) + MySQL + HTML/CSS/JS
+**Complete Documentation**: See [docs/DETAILED_SYSTEM_DOCUMENTATION.md](docs/DETAILED_SYSTEM_DOCUMENTATION.md) for every technical detail, architecture, DB schema, UI components, usage, and code walkthrough.
 
-This system digitizes the key paper registers used by NextGen Shield security personnel across multiple client sites.
+**Tech Stack**: PHP (web UI & forms) + Java Spring Boot (services, reports, jobs) + MySQL + HTML/CSS/JS (Bootstrap 5 + custom professional styling)
 
-## Current Scope (MVP - Phase 1)
-Based on requirements:
-- Primary goal: Digitize Daily Occurrence Register + Mail/Parcel registers into searchable digital logs.
-- Multi-client / multi-site support with data separation.
-- Photo/PDF attachment support for logs.
-- Users: Field officers (site desktops/laptops), supervisors, HQ management, limited client viewers. Responsive for tablets/phones.
-- PHP handles full web UI, forms, most business logic.
-- Java (Spring Boot) handles: PDF/report generation, scheduled jobs (e.g. daily summaries), and backend services.
+This system digitizes the key paper registers used by NextGen Shield security personnel across multiple client sites (schools, factories, events, etc.).
 
-**Not in initial MVP** (can be added later):
-- Full Visitor register (easy extension)
-- Formal Incident workflow + investigation
-- Duty Handover / equipment
-- Site inspection checklists
-- Native mobile app (responsive web first)
+## Quick Overview
+- **MVP Focus**: Daily Occurrence logs, Mail/Parcel registers, Complaints system.
+- **Multi-tenant**: Clients → Sites with row-level security.
+- **Role-Based**: Field officers have limited views. Management roles (Chairman, Deputy Manager, HR Manager) have **full visibility** across everything.
+- **Professional UI**: Custom styling, dark mode toggle, searchable/sortable tables, logo, responsive design.
+- **Extensible**: Easy to add new management users and future modules (Visitors, full Incidents, etc.).
+
+## Key Features
+- Digital logging with attachments (photos/PDFs)
+- Global management dashboards with KPIs
+- Live search + column sorting on data tables
+- Role-specific experiences
+- Dark mode (persistent + system-aware)
+- Site filtering for non-management + "All Sites" for managers
+- Auto serial generation for parcels/mail
+
+See the detailed documentation linked above for full feature lists, screenshots descriptions, and implementation details.
 
 ## High-Level Architecture
 
@@ -138,17 +142,21 @@ Go to **Manage Users** (only visible to management roles) from the nav. You can 
 
 ## Current Status (as of latest build)
 
-✅ Project structure created under Desktop/My project
-✅ MySQL schema + seed data (2 registers + attachments + multi-site)
-✅ PHP web application:
-   - Login (with dev fallbacks)
-   - Site switching
-   - Dashboard with recent logs
-   - Daily Occurrence logging + incident flag + photo/PDF upload
-   - Mail/Parcel register with auto monthly serials
-✅ Java Spring Boot skeleton:
-   - Health check + Report stubs + Scheduled jobs
-   - Ready for real PDF generation + service integration
+✅ Fully functional PHP web application with professional UI/UX
+✅ Multi-role dashboards (Chairman, Deputy Manager, HR Manager + unified)
+✅ Searchable and sortable tables across key modules
+✅ Dark mode + custom professional styling
+✅ Complete multi-site, multi-client support
+✅ MySQL schema + rich seed data
+✅ Java Spring Boot services skeleton (health + report endpoints + scheduled jobs ready)
+✅ Comprehensive documentation (see docs/ folder)
+
+**Note**: This is a solid MVP. Java PDF/report generation and some advanced workflows are stubbed for future implementation.
+
+## Documentation
+- **[DETAILED_SYSTEM_DOCUMENTATION.md](docs/DETAILED_SYSTEM_DOCUMENTATION.md)** — Every detail: features, DB schema, architecture, code structure, UI/UX, security, usage by role, etc.
+- [docs/architecture.md](docs/architecture.md) — Integration strategy
+- [docs/design-system.md](docs/design-system.md) — Colors, components, theming
 
 ## How to Run (Development)
 
