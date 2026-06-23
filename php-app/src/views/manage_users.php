@@ -51,6 +51,8 @@ $mgmt_users = $pdo->query("
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Management Users | NGS Ops</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="/assets/css/custom.css" rel="stylesheet">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -66,7 +68,10 @@ $mgmt_users = $pdo->query("
 </nav>
 
 <div class="container mt-4">
-    <h3>Add Management Team Members</h3>
+    <div class="page-header">
+        <h2 class="mb-1">Manage Management Users</h2>
+        <p class="text-muted mb-0">Add new Chairman, Deputy Manager, HR Manager or other management roles</p>
+    </div>
     <p class="text-muted">Use this form to add Chairman, Deputy Manager, HR Manager, or any future management role. These users will automatically have full access to all incidents, complaints, and data across every site.</p>
 
     <?= $msg ?>
@@ -138,6 +143,4 @@ $mgmt_users = $pdo->query("
     </table>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -58,9 +58,11 @@ if (is_management() && empty($site_id)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mail &amp; Parcel Register | NGS Ops</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="/assets/css/custom.css" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<?php include __DIR__ . '/../includes/navbar.php'; ?>
   <div class="container-fluid">
     <a class="navbar-brand" href="index.php">NGS Security Ops</a>
     <div class="navbar-nav">
@@ -77,14 +79,25 @@ if (is_management() && empty($site_id)) {
 </nav>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Mail &amp; Parcel Register <small class="text-muted">(Serial resets monthly)</small></h3>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newMPModal">+ New Entry</button>
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-1">Mail &amp; Parcel Register</h2>
+            <p class="text-muted mb-0">Serial number resets monthly</p>
+        </div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newMPModal">
+            <i class="bi bi-plus-lg me-1"></i> New Entry
+        </button>
     </div>
 
     <?= $msg ?>
 
-    <table class="table table-striped">
+    <div class="p-3 border-bottom">
+      <div class="filter-input-wrapper">
+        <i class="bi bi-search"></i>
+        <input type="text" id="parcel-search" class="form-control filter-input" placeholder="Search by sender, tracking, or description...">
+      </div>
+    </div>
+    <table class="table table-striped" id="parcels-table">
         <thead>
             <tr>
                 <th>Serial</th>
@@ -182,6 +195,12 @@ if (is_management() && empty($site_id)) {
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<script>
+  if (typeof filterTable === 'function') {
+    filterTable('parcel-search', 'parcels-table');
+  }
+  if (typeof makeTableSortable === 'function') {
+    makeTableSortable('parcels-table');
+  }
+</script>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

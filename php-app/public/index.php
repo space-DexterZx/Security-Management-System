@@ -68,12 +68,15 @@ if (!$current_site_id && count($allowed_sites) > 0 && !is_management()) {
 switch ($page) {
     case 'dashboard':
         if (is_management()) {
-            // Route to specific management dashboard or unified one
             $role = $user['role'];
             $dash_file = __DIR__ . '/../src/views/dashboards/' . $role . '.php';
             if (file_exists($dash_file)) {
                 include $dash_file;
             } else {
+                // Direct management access
+                $pageTitle = ucwords(str_replace('_', ' ', $user['role'])) . ' Dashboard | NextGen Shield';
+                include __DIR__ . '/../src/includes/head.php';
+                include __DIR__ . '/../src/includes/navbar.php';
                 include __DIR__ . '/../src/views/dashboards/management.php';
             }
         } else {

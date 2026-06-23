@@ -47,49 +47,34 @@ if (is_management()) {
     $stmt->execute($site_ids);
     $complaints = $stmt->fetchAll();
 }
+<?php 
+$pageTitle = 'Complaints | NextGen Shield Security Ops';
+include __DIR__ . '/../includes/head.php';
+include __DIR__ . '/../includes/navbar.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complaints | NGS Security Ops</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.php">NGS Security Ops</a>
-    <div class="navbar-nav">
-        <a class="nav-link" href="?page=dashboard">Dashboard</a>
-        <a class="nav-link" href="?page=daily-logs">Daily Logs</a>
-        <a class="nav-link" href="?page=mail-parcel">Mail/Parcel</a>
-        <a class="nav-link active" href="?page=complaints">Complaints</a>
-        <?php if (is_management()): ?>
-            <a class="nav-link" href="?page=manage-users">Manage Users</a>
-        <?php endif; ?>
-        <a class="nav-link text-danger" href="?page=logout">Logout</a>
-    </div>
-    <div class="ms-auto text-white small">
-        <?= htmlspecialchars($user['full_name']) ?> (<?= $user['role'] ?>)
-        <?php if (is_management()): ?>
-            | <a href="?page=dashboard&all_sites=1" class="text-warning">View All Sites</a>
-        <?php endif; ?>
-    </div>
-  </div>
-</nav>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Complaints &amp; Issues <small class="text-muted">(Full visibility for Management)</small></h3>
-        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#newComplaintModal">+ Log New Complaint</button>
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-1">Complaints &amp; Issues</h2>
+            <p class="text-muted mb-0">Full visibility for management across all sites</p>
+        </div>
+        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#newComplaintModal">
+            <i class="bi bi-plus-lg me-1"></i> Log New Complaint
+        </button>
     </div>
 
     <?= $msg ?>
 
     <div class="card">
         <div class="card-body p-0">
-            <table class="table table-hover mb-0">
+            <div class="p-3 border-bottom">
+                <div class="filter-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="complaint-search" class="form-control filter-input" placeholder="Search complaints...">
+                </div>
+            </div>
+            <table class="table table-hover mb-0" id="complaints-table">
                 <thead class="table-light">
                     <tr>
                         <th>Date</th>
@@ -193,6 +178,12 @@ if (is_management()) {
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<script>
+  if (typeof filterTable === 'function') {
+    filterTable('complaint-search', 'complaints-table');
+  }
+  if (typeof makeTableSortable === 'function') {
+    makeTableSortable('complaints-table');
+  }
+</script>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -26,45 +26,18 @@ $recent_mp = $pdo->prepare("
 $recent_mp->execute([$site_id]);
 $mailparcels = $recent_mp->fetchAll();
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | NextGen Shield Ops</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<?php 
+$pageTitle = 'Dashboard | NextGen Shield Security Ops';
+include __DIR__ . '/../includes/head.php';
+?>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.php">NGS Security Ops</a>
-    <div class="navbar-nav">
-        <a class="nav-link" href="?page=dashboard">Dashboard</a>
-        <a class="nav-link" href="?page=daily-logs">Daily Occurrence</a>
-        <a class="nav-link" href="?page=mail-parcel">Mail / Parcel</a>
-        <a class="nav-link" href="?page=complaints">Complaints</a>
-        <?php if (is_management()): ?>
-            <a class="nav-link" href="?page=manage-users">Manage Users</a>
-        <?php endif; ?>
-        <a class="nav-link text-danger" href="?page=logout">Logout</a>
-    </div>
-    <div class="ms-auto text-white small">
-        <?= htmlspecialchars($user['full_name']) ?> (<?= $user['role'] ?>)
-        &nbsp;|&nbsp; Site:
-        <select onchange="window.location='?switch_site='+this.value" class="form-select form-select-sm d-inline w-auto">
-            <?php foreach ($allowed_sites as $s): ?>
-                <option value="<?= $s['id'] ?>" <?= $s['id']==$site_id ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($s['name']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-  </div>
-</nav>
+<?php include __DIR__ . '/../includes/navbar.php'; ?>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Dashboard</h2>
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-1">Dashboard</h2>
+        </div>
         <div>
             <a href="?page=add-occurrence" class="btn btn-success">+ New Daily Log</a>
             <a href="?page=mail-parcel" class="btn btn-outline-primary">+ Mail/Parcel Entry</a>
@@ -74,9 +47,15 @@ $mailparcels = $recent_mp->fetchAll();
     <div class="row">
         <div class="col-md-7">
             <div class="card mb-4">
-                <div class="card-header">Recent Daily Occurrence Logs</div>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Recent Daily Occurrence Logs</span>
+                    <div class="filter-input-wrapper" style="max-width: 220px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="dash-log-search" class="form-control filter-input form-control-sm" placeholder="Filter...">
+                    </div>
+                </div>
                 <div class="card-body p-0">
-                    <table class="table table-sm mb-0">
+                    <table class="table table-sm mb-0" id="dash-logs-table">
                         <thead><tr><th>Date/Shift</th><th>Officer</th><th>Notes (preview)</th><th>Incident</th></tr></thead>
                         <tbody>
                         <?php foreach ($occurrences as $o): ?>
@@ -98,9 +77,15 @@ $mailparcels = $recent_mp->fetchAll();
 
         <div class="col-md-5">
             <div class="card mb-4">
-                <div class="card-header">Recent Mail &amp; Parcels</div>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Recent Mail &amp; Parcels</span>
+                    <div class="filter-input-wrapper" style="max-width: 220px;">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="dash-parcel-search" class="form-control filter-input form-control-sm" placeholder="Filter...">
+                    </div>
+                </div>
                 <div class="card-body p-0">
-                    <table class="table table-sm mb-0">
+                    <table class="table table-sm mb-0" id="dash-parcels-table">
                         <thead><tr><th>Type</th><th>Sender/Recipient</th><th>Time</th></tr></thead>
                         <tbody>
                         <?php foreach ($mailparcels as $m): ?>
@@ -123,6 +108,14 @@ $mailparcels = $recent_mp->fetchAll();
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<script>
+  if (typeof filterTable === 'function') {
+    filterTable('dash-log-search', 'dash-logs-table');
+    filterTable('dash-parcel-search', 'dash-parcels-table');
+  }
+  if (typeof makeTableSortable === 'function') {
+    makeTableSortable('dash-logs-table');
+    makeTableSortable('dash-parcels-table');
+  }
+</script>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

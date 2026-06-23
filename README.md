@@ -118,6 +118,13 @@ PHP can be configured to point to `http://localhost:8080` for service calls.
 - **Management (General)**: Same full access as above (for future roles)
 - **Admin**: Full system access + user management
 
+### Professional UI/UX
+- Modern custom styling with professional navy/blue theme
+- Full **dark mode** support (toggle in top navbar)
+- Searchable & sortable tables on Complaints, Daily Logs, Mail/Parcel, and dashboards
+- Consistent navigation with logo, icons, and user menu
+- Responsive design with polished cards, forms, and status badges
+
 ### Adding New Management Users
 Go to **Manage Users** (only visible to management roles) from the nav. You can add:
 - Chairman, Deputy Manager, HR Manager, or a generic "Management" role.

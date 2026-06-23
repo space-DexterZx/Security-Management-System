@@ -67,50 +67,34 @@ if (is_management() && empty($site_id)) {
     $logs = $logs_stmt->fetchAll();
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Occurrence Logs | NGS Ops</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.php">NGS Security Ops</a>
-    <div class="navbar-nav">
-        <a class="nav-link" href="?page=dashboard">Dashboard</a>
-        <a class="nav-link active" href="?page=daily-logs">Daily Occurrence</a>
-        <a class="nav-link" href="?page=mail-parcel">Mail / Parcel</a>
-        <a class="nav-link" href="?page=complaints">Complaints</a>
-        <?php if (is_management()): ?>
-            <a class="nav-link" href="?page=manage-users">Manage Users</a>
-        <?php endif; ?>
-        <a class="nav-link text-danger" href="?page=logout">Logout</a>
-    </div>
-    <div class="ms-auto text-white small">
-        <?= htmlspecialchars($user['full_name']) ?> — 
-        <select onchange="window.location='?page=daily-logs&switch_site='+this.value" class="form-select form-select-sm d-inline w-auto">
-            <?php foreach ($allowed_sites as $s): ?>
-                <option value="<?= $s['id'] ?>" <?= $s['id']==$site_id ? 'selected' : '' ?>><?= htmlspecialchars($s['name']) ?></option>
-            <?php endforeach; ?>
-        </select>
-    </div>
-  </div>
-</nav>
+<?php 
+$pageTitle = 'Daily Occurrence Logs | NextGen Shield Security Ops';
+include __DIR__ . '/../includes/head.php';
+include __DIR__ . '/../includes/navbar.php';
+?>
 
 <div class="container mt-4">
-    <div class="d-flex justify-content-between mb-3">
-        <h3>Daily Occurrence Register</h3>
-        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#newLogModal">+ New Log Entry</button>
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="mb-1">Daily Occurrence Register</h2>
+            <p class="text-muted mb-0">Record observations and incidents during shifts</p>
+        </div>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#newLogModal">
+            <i class="bi bi-plus-lg me-1"></i> New Log Entry
+        </button>
     </div>
 
     <?= $msg ?>
 
     <div class="card">
         <div class="card-body p-0">
-            <table class="table table-hover mb-0">
+            <div class="p-3 border-bottom">
+                <div class="filter-input-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="log-search" class="form-control filter-input" placeholder="Search logs by officer, notes, or site...">
+                </div>
+            </div>
+            <table class="table table-hover mb-0" id="logs-table">
                 <thead class="table-light">
                     <tr>
                         <?php if (is_management() && empty($site_id)): ?><th>Site</th><?php endif; ?>
@@ -205,6 +189,12 @@ if (is_management() && empty($site_id)) {
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<script>
+  if (typeof filterTable === 'function') {
+    filterTable('log-search', 'logs-table');
+  }
+  if (typeof makeTableSortable === 'function') {
+    makeTableSortable('logs-table');
+  }
+</script>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
