@@ -13,6 +13,12 @@ This system digitizes the key paper registers used by NextGen Shield security pe
 - **Professional UI**: Custom styling, dark mode toggle, searchable/sortable tables, logo, responsive design.
 - **Extensible**: Easy to add new management users and future modules (Visitors, full Incidents, etc.).
 
+### Visual Previews
+![Login](docs/screenshots/login.png)
+![Management Dashboard](docs/screenshots/management-dashboard.png)
+![Complaints Page](docs/screenshots/complaints.png)
+![HR Dashboard](docs/screenshots/hr-dashboard.png)
+
 ## Key Features
 - Digital logging with attachments (photos/PDFs)
 - Global management dashboards with KPIs
@@ -60,25 +66,30 @@ Users (Browser - desktop/mobile)
 ## Project Structure
 
 ```
-NextGenShield-Security-Ops/
+Security-Management-System/
 ├── README.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── docs/
-│   └── architecture.md
+│   ├── DETAILED_SYSTEM_DOCUMENTATION.md   # The complete guide
+│   ├── USER_GUIDE.md
+│   ├── architecture.md
+│   ├── design-system.md
+│   └── screenshots/                       # UI previews
 ├── database/
 │   ├── schema.sql
-│   └── seed.sql
-├── php-app/
-│   ├── public/              # Web root (index.php, login, assets)
+│   ├── seed.sql
+│   └── update_dev_passwords.php
+├── php-app/                               # Main web application
+│   ├── public/
+│   │   ├── assets/                        # CSS, logo, etc.
+│   │   └── index.php
 │   ├── src/
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── views/           # HTML templates / partials
-│   │   └── includes/
-│   ├── uploads/             # User attachments (gitignored)
-│   └── config/
-├── java-services/           # Spring Boot project
-│   ├── pom.xml
-│   └── src/main/...
+│   │   ├── includes/                      # Reusable layout & auth
+│   │   └── views/                         # All pages & dashboards
+│   └── config/db.php
+├── java-services/                         # Spring Boot backend (stubs)
+│   └── ...
 ├── shared/
 └── .gitignore
 ```
@@ -154,9 +165,18 @@ Go to **Manage Users** (only visible to management roles) from the nav. You can 
 **Note**: This is a solid MVP. Java PDF/report generation and some advanced workflows are stubbed for future implementation.
 
 ## Documentation
-- **[DETAILED_SYSTEM_DOCUMENTATION.md](docs/DETAILED_SYSTEM_DOCUMENTATION.md)** — Every detail: features, DB schema, architecture, code structure, UI/UX, security, usage by role, etc.
-- [docs/architecture.md](docs/architecture.md) — Integration strategy
-- [docs/design-system.md](docs/design-system.md) — Colors, components, theming
+- **[DETAILED_SYSTEM_DOCUMENTATION.md](docs/DETAILED_SYSTEM_DOCUMENTATION.md)** — Complete technical reference covering every detail (architecture, full DB schema explanation, code walkthroughs, UI/UX implementation, roles, security, etc.)
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md) — Practical end-user guide by role
+- [docs/architecture.md](docs/architecture.md) — System architecture and integration
+- [docs/design-system.md](docs/design-system.md) — UI design system, colors, components
+- [CHANGELOG.md](CHANGELOG.md) — Version history
+- [CONTRIBUTING.md](CONTRIBUTING.md) — How to contribute
+
+### Visual Previews
+![Login](docs/screenshots/login.png)
+![Management Dashboard](docs/screenshots/management-dashboard.png)
+![Complaints Page](docs/screenshots/complaints.png)
+![HR Dashboard](docs/screenshots/hr-dashboard.png)
 
 ## How to Run (Development)
 

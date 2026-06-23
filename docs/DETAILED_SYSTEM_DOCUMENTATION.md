@@ -5,6 +5,20 @@
 **Repository**: https://github.com/space-DexterZx/Security-Management-System  
 **Purpose**: Digitize and centralize security operations registers, logs, complaints, and management oversight for NextGen Shield (Private) Limited.
 
+## Screenshots
+
+### Login Page
+![Login Screen](screenshots/login.png)
+
+### Management Dashboard (Chairman/Deputy/HR unified view)
+![Management Dashboard](screenshots/management-dashboard.png)
+
+### Complaints Management
+![Complaints Page](screenshots/complaints.png)
+
+### HR Manager Dashboard
+![HR Dashboard](screenshots/hr-dashboard.png)
+
 ---
 
 ## 1. Executive Summary / Business Context
@@ -359,7 +373,32 @@ PHP can call via cURL when ready.
 
 ---
 
-## 12. Credits & Original Requirements
+## 12. Code Structure Deep Dive
+
+### PHP Application (`php-app/`)
+- **public/index.php**: Single entry point router. Handles login/logout, site context, role-based view routing.
+- **src/includes/**:
+  - `auth.php`: Session management, role checks (`is_management()`, `get_allowed_sites()`), login helpers.
+  - `head.php`: Common HTML head with Bootstrap 5, Icons, custom CSS.
+  - `navbar.php`: Dynamic nav with role-aware links, logo (SVG), dark mode toggle, user dropdown.
+  - `footer.php`: JS bundle + theme toggle logic + reusable table filter/sort functions.
+- **src/views/**: All UI pages. Use modern Bootstrap + custom classes. Many include search inputs and modals.
+- **public/assets/**: `css/custom.css` (full design system with dark mode vars), `img/logo.svg`.
+- **config/db.php**: PDO connection (update for production).
+
+### Java Backend (`java-services/`)
+- Spring Boot app with REST controllers.
+- Currently provides stub endpoints for future report generation.
+- `ScheduledJobs.java` demonstrates cron-based tasks.
+- Designed for loose coupling: PHP can call via HTTP when needed.
+
+### Key Design Patterns
+- Role-based access control (RBAC) via PHP functions.
+- Multi-tenancy via site_id scoping.
+- Component-based UI with reusable includes.
+- CSS custom properties for theming.
+
+## 13. Credits & Original Requirements
 
 Built based on operational documents from NextGen Shield (Daily Occurrence procedures, registers, incident examples, etc.).
 
